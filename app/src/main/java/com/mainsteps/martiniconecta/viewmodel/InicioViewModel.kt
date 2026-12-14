@@ -2,9 +2,9 @@ package com.mainsteps.martiniconecta.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mainsteps.martiniconecta.data.local.PerfilEntity
 import com.mainsteps.martiniconecta.model.Contenido
 import com.mainsteps.martiniconecta.model.Division
+import com.mainsteps.martiniconecta.model.Perfil
 import com.mainsteps.martiniconecta.repository.PerfilRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,7 +52,7 @@ class InicioViewModel(
     }
 
     private fun mapearEstado(
-        perfil: PerfilEntity?,
+        perfil: Perfil?,
         catalogo: List<Contenido>,
     ): InicioUiState {
         if (perfil == null) {

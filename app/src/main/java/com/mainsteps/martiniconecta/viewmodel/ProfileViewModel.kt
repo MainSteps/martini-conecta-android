@@ -2,12 +2,12 @@ package com.mainsteps.martiniconecta.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mainsteps.martiniconecta.data.local.PerfilEntity
 import com.mainsteps.martiniconecta.model.CampoMultiSeleccion
 import com.mainsteps.martiniconecta.model.CampoSeleccion
 import com.mainsteps.martiniconecta.model.CampoTexto
 import com.mainsteps.martiniconecta.model.Division
 import com.mainsteps.martiniconecta.model.Interes
+import com.mainsteps.martiniconecta.model.Perfil
 import com.mainsteps.martiniconecta.model.TamanoNegocio
 import com.mainsteps.martiniconecta.repository.PerfilRepository
 import com.mainsteps.martiniconecta.viewmodel.validation.PerfilValidator
@@ -32,12 +32,12 @@ class ProfileViewModel(
 
     init {
         viewModelScope.launch {
-            perfilRepository.obtenerPerfil().collect { entity ->
-                _hasProfile.value = entity != null
+            perfilRepository.obtenerPerfil().collect { perfil ->
+                _hasProfile.value = perfil != null
                 if (!formularioHidratado) {
                     formularioHidratado = true
-                    if (entity != null) {
-                        _uiState.value = entity.toUiState()
+                    if (perfil != null) {
+                        _uiState.value = perfil.toUiState()
                     }
                 }
             }
@@ -177,7 +177,7 @@ class ProfileViewModel(
             return
         }
         viewModelScope.launch {
-            perfilRepository.guardarPerfil(estadoValidado.toEntity())
+            perfilRepository.guardarPerfil(estadoValidado.toPerfil())
             _uiState.update { it.copy(guardadoExitoso = true).conEsValido() }
         }
     }
@@ -205,18 +205,18 @@ class ProfileViewModel(
     private suspend fun persistirPerfilActual() {
         val state = _uiState.value
         if (PerfilValidator.esFormularioValido(state)) {
-            perfilRepository.guardarPerfil(state.toEntity())
+            perfilRepository.guardarPerfil(state.toPerfil())
             return
         }
         if (_hasProfile.value == true) {
-            val entity = perfilRepository.obtenerPerfil().first()
-            if (entity != null) {
-                perfilRepository.guardarPerfil(entity.copy(letraGrande = state.letraGrande))
+            val perfil = perfilRepository.obtenerPerfil().first()
+            if (perfil != null) {
+                perfilRepository.guardarPerfil(perfil.copy(letraGrande = state.letraGrande))
             }
         }
     }
 
-    private fun PerfilEntity.toUiState(): PerfilUiState {
+    private fun Perfil.toUiState(): PerfilUiState {
         return PerfilUiState(
             nombre = CampoTexto(valor = nombre),
             correo = CampoTexto(valor = email),
@@ -229,9 +229,8 @@ class ProfileViewModel(
         ).conEsValido()
     }
 
-    private fun PerfilUiState.toEntity(): PerfilEntity {
-        return PerfilEntity(
-            id = PerfilEntity.PERFIL_ID,
+    private fun PerfilUiState.toPerfil(): Perfil {
+        return Perfil(
             nombre = nombre.valor.trim(),
             email = correo.valor.trim(),
             telefono = PerfilValidator.normalizarTelefono(telefono.valor),
