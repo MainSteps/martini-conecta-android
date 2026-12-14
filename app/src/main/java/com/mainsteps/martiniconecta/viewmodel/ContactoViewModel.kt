@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mainsteps.martiniconecta.model.CampoSeleccion
 import com.mainsteps.martiniconecta.model.CampoTexto
-import com.mainsteps.martiniconecta.model.ContactoUiState
 import com.mainsteps.martiniconecta.model.Division
 import com.mainsteps.martiniconecta.model.ProductoInteres
 import com.mainsteps.martiniconecta.model.SolicitudContacto

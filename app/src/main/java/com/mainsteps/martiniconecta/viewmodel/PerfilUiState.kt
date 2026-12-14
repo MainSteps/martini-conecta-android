@@ -1,19 +1,11 @@
-package com.mainsteps.martiniconecta.model
+package com.mainsteps.martiniconecta.viewmodel
 
-data class CampoTexto(
-    val valor: String = "",
-    val error: String? = null
-)
-
-data class CampoSeleccion<T>(
-    val valor: T? = null,
-    val error: String? = null
-)
-
-data class CampoMultiSeleccion<T>(
-    val seleccionados: Set<T> = emptySet(),
-    val error: String? = null
-)
+import com.mainsteps.martiniconecta.model.CampoMultiSeleccion
+import com.mainsteps.martiniconecta.model.CampoSeleccion
+import com.mainsteps.martiniconecta.model.CampoTexto
+import com.mainsteps.martiniconecta.model.Division
+import com.mainsteps.martiniconecta.model.Interes
+import com.mainsteps.martiniconecta.model.TamanoNegocio
 
 data class PerfilUiState(
     val nombre: CampoTexto = CampoTexto(),

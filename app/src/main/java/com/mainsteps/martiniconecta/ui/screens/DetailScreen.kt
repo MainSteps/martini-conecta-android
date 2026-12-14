@@ -24,17 +24,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mainsteps.martiniconecta.model.Ingrediente
@@ -48,10 +44,11 @@ import com.mainsteps.martiniconecta.viewmodel.DetailViewModel
 @Composable
 fun DetailScreen(
     onBack: () -> Unit,
+    detailViewModelFactory: ViewModelProvider.Factory,
     modifier: Modifier = Modifier,
     isFavorite: Boolean = false,
     onFavorite: (Contenido) -> Unit = {},
-    detailViewModel: DetailViewModel = viewModel()
+    detailViewModel: DetailViewModel = viewModel(factory = detailViewModelFactory),
 ) {
     val uiState by detailViewModel.uiState.collectAsStateWithLifecycle()
     val receta = uiState.receta
@@ -82,19 +79,6 @@ fun DetailScreen(
             }
         }
         return
-    }
-
-    var multiplicador by rememberSaveable(receta.id) {
-        mutableFloatStateOf(1f)
-    }
-    val ingredientesEscalados by remember(receta) {
-        derivedStateOf {
-            receta.ingredientes.map { ingrediente ->
-                ingrediente.copy(
-                    cantidad = ingrediente.cantidad * multiplicador
-                )
-            }
-        }
     }
 
     LazyColumn(
@@ -230,18 +214,18 @@ fun DetailScreen(
 
         item {
             PortionScaleSelector(
-                selectedMultiplier = multiplicador,
-                onMultiplierSelected = { multiplicador = it },
+                selectedMultiplier = uiState.multiplicador,
+                onMultiplierSelected = detailViewModel::cambiarMultiplicador,
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
         }
 
-        itemsIndexed(ingredientesEscalados) { index, ingrediente ->
+        itemsIndexed(uiState.ingredientesEscalados) { index, ingrediente ->
             IngredientRow(
                 ingrediente = ingrediente,
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
-            if (index < ingredientesEscalados.lastIndex) {
+            if (index < uiState.ingredientesEscalados.lastIndex) {
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 24.dp))
             }
         }

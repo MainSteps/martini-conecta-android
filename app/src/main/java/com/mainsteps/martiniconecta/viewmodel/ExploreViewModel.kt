@@ -3,13 +3,12 @@ package com.mainsteps.martiniconecta.viewmodel
 import androidx.lifecycle.ViewModel
 import com.mainsteps.martiniconecta.model.Contenido
 import com.mainsteps.martiniconecta.model.Division
-import com.mainsteps.martiniconecta.repository.CatalogoRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class ExploreViewModel(
-    private val catalogo: List<Contenido> = CatalogoRepository.obtenerTodos()
+    private val catalogo: List<Contenido>,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(

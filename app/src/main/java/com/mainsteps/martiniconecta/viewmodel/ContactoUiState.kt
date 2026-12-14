@@ -1,4 +1,9 @@
-package com.mainsteps.martiniconecta.model
+package com.mainsteps.martiniconecta.viewmodel
+
+import com.mainsteps.martiniconecta.model.CampoSeleccion
+import com.mainsteps.martiniconecta.model.CampoTexto
+import com.mainsteps.martiniconecta.model.Division
+import com.mainsteps.martiniconecta.model.ProductoInteres
 
 data class ContactoUiState(
     val nombre: CampoTexto = CampoTexto(),

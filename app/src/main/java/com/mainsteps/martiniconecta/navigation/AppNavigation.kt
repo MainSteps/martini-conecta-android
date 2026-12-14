@@ -41,6 +41,8 @@ fun AppNavigation(
     contactoViewModelFactory: ViewModelProvider.Factory,
     misSolicitudesViewModelFactory: ViewModelProvider.Factory,
     inicioViewModelFactory: ViewModelProvider.Factory,
+    exploreViewModelFactory: ViewModelProvider.Factory,
+    detailViewModelFactory: ViewModelProvider.Factory,
 ) {
     val navController = rememberNavController()
     val favoritosViewModel: FavoritosViewModel = viewModel(
@@ -128,7 +130,8 @@ fun AppNavigation(
                         navController.navigate(
                             Routes.Detalle.createRoute(itemId)
                         )
-                    }
+                    },
+                    exploreViewModelFactory = exploreViewModelFactory,
                 )
             }
 
@@ -193,6 +196,7 @@ fun AppNavigation(
                     onBack = {
                         navController.popBackStack()
                     },
+                    detailViewModelFactory = detailViewModelFactory,
                     isFavorite = detailBackStackEntry.arguments
                         ?.getString("itemId") in favoritosUiState.idsFavoritos,
                     onFavorite = favoritosViewModel::alternarFavorito,

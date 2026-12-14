@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mainsteps.martiniconecta.model.Division
@@ -40,8 +41,9 @@ private const val DuracionTransicionExplorarMs = 300
 @Composable
 fun ExploreScreen(
     onOpenDetail: (String) -> Unit,
+    exploreViewModelFactory: ViewModelProvider.Factory,
     modifier: Modifier = Modifier,
-    exploreViewModel: ExploreViewModel = viewModel()
+    exploreViewModel: ExploreViewModel = viewModel(factory = exploreViewModelFactory),
 ) {
     val uiState by exploreViewModel.uiState.collectAsStateWithLifecycle()
 
