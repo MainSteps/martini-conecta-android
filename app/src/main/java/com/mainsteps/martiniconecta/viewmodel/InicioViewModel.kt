@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.mainsteps.martiniconecta.data.local.PerfilEntity
 import com.mainsteps.martiniconecta.model.Contenido
 import com.mainsteps.martiniconecta.model.Division
-import com.mainsteps.martiniconecta.repository.CatalogoRepository
 import com.mainsteps.martiniconecta.repository.PerfilRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,9 +30,9 @@ sealed interface InicioUiState {
     ) : InicioUiState
 }
 
-class InicioViewModel @JvmOverloads constructor(
+class InicioViewModel(
     private val perfilRepository: PerfilRepository,
-    private val obtenerCatalogo: () -> List<Contenido> = CatalogoRepository::obtenerTodos,
+    private val obtenerCatalogo: () -> List<Contenido>,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<InicioUiState>(InicioUiState.Cargando)
