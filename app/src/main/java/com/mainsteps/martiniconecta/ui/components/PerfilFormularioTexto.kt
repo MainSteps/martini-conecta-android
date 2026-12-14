@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.mainsteps.martiniconecta.model.PerfilUiState
+import com.mainsteps.martiniconecta.viewmodel.PerfilUiState
 
 @Composable
 fun PerfilFormularioTexto(

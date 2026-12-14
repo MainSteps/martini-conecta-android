@@ -13,23 +13,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
 
-sealed interface MisSolicitudesUiState {
-    data object Cargando : MisSolicitudesUiState
-
-    data class Exito(
-        val solicitudes: List<SolicitudContacto>,
-        val edicion: SolicitudContacto? = null,
-        val paraEliminar: SolicitudContacto? = null,
-        val errorComuna: String? = null,
-        val mensaje: String? = null,
-        val procesando: Boolean = false,
-    ) : MisSolicitudesUiState
-
-    data object Vacio : MisSolicitudesUiState
-
-    data class Error(val mensaje: String) : MisSolicitudesUiState
-}
-
 class MisSolicitudesViewModel(
     private val contactoRepository: ContactoRepository,
     private val perfilRepository: PerfilRepository,

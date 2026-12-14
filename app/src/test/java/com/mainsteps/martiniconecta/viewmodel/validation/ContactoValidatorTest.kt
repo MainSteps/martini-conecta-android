@@ -2,7 +2,7 @@ package com.mainsteps.martiniconecta.viewmodel.validation
 
 import com.mainsteps.martiniconecta.model.CampoSeleccion
 import com.mainsteps.martiniconecta.model.CampoTexto
-import com.mainsteps.martiniconecta.model.ContactoUiState
+import com.mainsteps.martiniconecta.viewmodel.ContactoUiState
 import com.mainsteps.martiniconecta.model.Division
 import com.mainsteps.martiniconecta.model.ProductoInteres
 import org.junit.Assert.assertEquals

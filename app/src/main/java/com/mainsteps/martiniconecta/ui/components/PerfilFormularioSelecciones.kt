@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.mainsteps.martiniconecta.model.Division
 import com.mainsteps.martiniconecta.model.Interes
-import com.mainsteps.martiniconecta.model.PerfilUiState
+import com.mainsteps.martiniconecta.viewmodel.PerfilUiState
 import com.mainsteps.martiniconecta.model.TamanoNegocio
 
 @OptIn(ExperimentalLayoutApi::class)

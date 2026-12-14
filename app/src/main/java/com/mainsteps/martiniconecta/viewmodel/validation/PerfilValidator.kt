@@ -2,7 +2,7 @@ package com.mainsteps.martiniconecta.viewmodel.validation
 
 import com.mainsteps.martiniconecta.model.Division
 import com.mainsteps.martiniconecta.model.Interes
-import com.mainsteps.martiniconecta.model.PerfilUiState
+import com.mainsteps.martiniconecta.viewmodel.PerfilUiState
 import com.mainsteps.martiniconecta.model.TamanoNegocio
 
 object PerfilValidator {

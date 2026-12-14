@@ -8,7 +8,6 @@ import com.mainsteps.martiniconecta.model.CampoSeleccion
 import com.mainsteps.martiniconecta.model.CampoTexto
 import com.mainsteps.martiniconecta.model.Division
 import com.mainsteps.martiniconecta.model.Interes
-import com.mainsteps.martiniconecta.model.PerfilUiState
 import com.mainsteps.martiniconecta.model.TamanoNegocio
 import com.mainsteps.martiniconecta.repository.PerfilRepository
 import com.mainsteps.martiniconecta.viewmodel.validation.PerfilValidator
