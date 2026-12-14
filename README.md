@@ -173,6 +173,24 @@ Los tests usan JUnit y `kotlinx-coroutines-test`, con dependencias falsas que pe
 
 La medición incluye el CRUD de solicitudes de #50 y #51 integrado en `main`, con pruebas de recarga, validación de comuna, cancelación, errores de PUT/DELETE y reintento. El recorrido real con la API está documentado en [las evidencias de #51](docs/evidencias/51-recorrido.md).
 
+### Pruebas de interfaz
+
+Las pruebas de `app/src/androidTest` cubren los componentes `EmptyState`, `OptionButton`, `PerfilCampoTexto`, `PerfilValidacionAnimada` y `DetailBotonFavorito`, y la pantalla `FavoritosScreen` (títulos de la lista, apertura del detalle y estado vacío). Corren en un emulador o dispositivo, no en la JVM.
+
+Windows:
+
+```powershell
+.\gradlew.bat connectedDebugAndroidTest
+```
+
+macOS o Linux:
+
+```bash
+./gradlew connectedDebugAndroidTest
+```
+
+Kover no las cuenta: mide las pruebas unitarias de la JVM, las de `app/src/test`. El CI (`.github/workflows/android-ci.yml`) tampoco las ejecuta, porque necesitaría un emulador. Se corren a mano.
+
 ## APK firmado
 
 El APK de release se firma con el keystore del equipo, guardado en el repositorio como pide la pauta:
